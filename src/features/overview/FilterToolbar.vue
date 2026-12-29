@@ -66,7 +66,7 @@ const channels = [
       <CustomSelect
         :model-value="filters.range"
         :options="ranges"
-        aria-label="Date range"
+        ariaLabel="Date range"
         min-width="140px"
         @update:model-value="(val) => setRange(val as DateRange)"
       />
@@ -74,7 +74,7 @@ const channels = [
       <CustomSelect
         :model-value="filters.channel"
         :options="channels"
-        aria-label="Acquisition channel"
+        ariaLabel="Acquisition channel"
         min-width="156px"
         @update:model-value="(val) => setChannel(val as ChannelFilter)"
       />

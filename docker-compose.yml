@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: monopulse-dashboard:local
+    restart: "no"
+    ports:
+      - "${APP_PORT:-4183}:8080"
+    cpus: "${DOCKER_CPU_LIMIT:-1.0}"
+    mem_limit: "${DOCKER_MEM_LIMIT:-512m}"
+    memswap_limit: "${DOCKER_MEM_LIMIT:-512m}"
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /tmp
