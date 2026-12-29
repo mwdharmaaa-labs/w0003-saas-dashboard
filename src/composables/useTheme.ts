@@ -30,8 +30,47 @@ export function useTheme() {
     });
   }
 
-  function toggleTheme(): void {
-    theme.value = theme.value === "dark" ? "light" : "dark";
+  function toggleTheme(event?: MouseEvent): void {
+    const next: ThemeMode = theme.value === "dark" ? "light" : "dark";
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    };
+
+    if (!doc.startViewTransition || prefersReduced) {
+      theme.value = next;
+      return;
+    }
+
+    const x = event ? event.clientX : window.innerWidth - 48;
+    const y = event ? event.clientY : 32;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+
+    const transition = doc.startViewTransition(() => {
+      theme.value = next;
+      applyTheme(next);
+    });
+
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 600,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          pseudoElement: "::view-transition-new(root)",
+        },
+      );
+    });
   }
 
   function setTheme(mode: ThemeMode): void {
