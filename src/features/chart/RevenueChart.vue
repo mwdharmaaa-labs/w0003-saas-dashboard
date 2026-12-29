@@ -164,14 +164,13 @@ const activePoint = computed(() => {
         </g>
 
         <template v-if="chartMode === 'area'">
-          <path :d="areaPath" fill="url(#monopulseAreaFill)" class="transition-all duration-300" />
+          <path :d="areaPath" fill="url(#monopulseAreaFill)" />
           <path
             :d="linePath"
             fill="none"
             stroke="var(--chart-stroke)"
             stroke-width="2"
             stroke-linecap="round"
-            class="transition-all duration-300"
           />
         </template>
 
@@ -186,7 +185,6 @@ const activePoint = computed(() => {
             rx="4"
             :fill="hoveredIndex === pt.index ? 'var(--chart-stroke)' : 'var(--chart-bar)'"
             :opacity="hoveredIndex === null || hoveredIndex === pt.index ? 0.92 : 0.4"
-            class="transition-all duration-200"
           />
         </template>
 
@@ -205,11 +203,10 @@ const activePoint = computed(() => {
           :key="`dot-${pt.date}`"
           :cx="pt.x"
           :cy="pt.y"
-          :r="hoveredIndex === pt.index ? 4.5 : chartMode === 'area' ? 2.5 : 0"
+          :r="hoveredIndex === pt.index ? 4.5 : chartMode === 'area' ? 3 : 0"
           fill="var(--surface)"
           stroke="var(--chart-stroke)"
           stroke-width="2"
-          class="transition-all duration-150"
         />
 
         <text

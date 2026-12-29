@@ -62,7 +62,7 @@ const { channelBreakdown, planBreakdown, filters, setChannel } = useDashboard();
             <span class="font-medium text-[var(--ink-high)]">
               {{ row.plan }}
               <span class="ml-1.5 font-mono-tabular text-[11px] text-[var(--ink-muted)]">
-                {{ row.orders }} orders
+                {{ row.orders }} {{ row.orders === 1 ? "order" : "orders" }}
               </span>
             </span>
             <span class="font-mono-tabular text-[var(--ink-secondary)]">
