@@ -2,7 +2,7 @@
 id: "001"
 title: "Build monopulse SaaS analytics dashboard"
 type: "feat"
-status: "in-progress"
+status: "done"
 created_at: "2026-12-29"
 updated_at: "2026-12-29"
 ---
